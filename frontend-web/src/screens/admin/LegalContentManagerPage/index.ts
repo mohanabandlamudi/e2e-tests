@@ -1,0 +1,1 @@
+export { LegalContentManagerPage } from "./LegalContentManagerPage";
