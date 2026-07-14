@@ -106,6 +106,29 @@ async function setupMocks(page: Page) {
   let mockQuests = [...MOCK_QUESTS.items];
   let mockStages = [...MOCK_STAGES.items];
 
+  // Bible Search Mock
+  await page.route("**/admin/search/bible*", async (route) => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: mockEnvelope([
+          {
+            chunkId: "mock-chunk",
+            reference: "Mock 1:1",
+            content: "Mocked verse content",
+            bookId: "mock",
+            chapterNumber: "1",
+            verseCount: 1,
+            scores: {},
+          },
+        ]),
+      });
+    } else {
+      await route.fallback();
+    }
+  });
+
   // Stats
   await page.route("**/admin/quests/stats/status", async (route) => {
     const stats = [
