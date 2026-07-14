@@ -6,6 +6,7 @@ This document explains how deployments are configured for the **MyBibleIQ Fronte
 
 ---
 
+
 # Repository
 
 ```
