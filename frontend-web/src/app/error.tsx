@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { pngIcons } from "@/assets";
 
+
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     // Log the error to an error reporting service
